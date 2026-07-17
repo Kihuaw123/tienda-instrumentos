@@ -1,0 +1,19 @@
+<div class="p-10">
+  <h1 class="text-2xl font-bold mb-5">Lista de Instrumentos</h1>
+
+  <div *ngIf="listaInstrumentos.length === 0">
+    No hay instrumentos para mostrar.
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div *ngFor="let inst of listaInstrumentos" class="bg-white rounded-xl shadow-lg p-4 border">
+      <h2 class="text-xl font-bold">{{ inst.nombre }}</h2>
+      <p>Categoría: {{ inst.categoria }}</p>
+      <p>Precio: ${{ inst.precio }}</p>
+      
+      <button (click)="borrar(inst.id)" class="mt-4 bg-red-500 text-white px-4 py-2 rounded">
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>
