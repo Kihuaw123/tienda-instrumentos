@@ -1,29 +1,33 @@
-<nav class="flex items-center justify-between p-6 bg-white shadow-lg">
+<nav class="flex items-center justify-between p-6 bg-stone-900 shadow-xl border-b border-stone-800">
   
-  
-  <div class="flex items-center gap-3 min-w-max">
-    <div class="text-blue-600">
-      
-      <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 5h-2V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM8 4h8v2H8V4zm12 13H4V7h2v2a1 1 0 0 0 2 0V7h8v2a1 1 0 0 0 2 0V7h2v10z"></path>
+  <!-- Logo e Ícono de Música -->
+  <a routerLink="/" class="flex items-center gap-3 min-w-max group cursor-pointer">
+    <!-- Contenedor del ícono musical -->
+    <div class="p-2.5 bg-gradient-to-tr from-amber-500 to-orange-500 rounded-xl shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform duration-200">
+      <svg class="w-7 h-7 text-stone-900" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
       </svg>
     </div>
-    <span class="text-2xl font-bold text-blue-600">Inty</span>
-  </div>
+    
+    <!-- Texto Inty con tipografía moderna y gradiente -->
+    <span class="text-3xl font-black tracking-wider bg-gradient-to-r from-amber-400 via-orange-400 to-orange-500 bg-clip-text text-transparent uppercase font-sans">
+      Inty
+    </span>
+  </a>
 
   <!-- Menú de Navegación -->
   <ul class="flex space-x-6">
     <li>
-      <a routerLink="/" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Inicio</a>
+      <a routerLink="/" class="text-stone-300 hover:text-orange-400 font-medium transition-colors">Inicio</a>
     </li>
     <li>
-      <a routerLink="/instrumentos" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Instrumentos</a>
+      <a routerLink="/instrumentos" class="text-stone-300 hover:text-orange-400 font-medium transition-colors">Instrumentos</a>
     </li>
     <li>
-      <a routerLink="/nosotros" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Nosotros</a>
+      <a routerLink="/nosotros" class="text-stone-300 hover:text-orange-400 font-medium transition-colors">Nosotros</a>
     </li>
     <li>
-      <a routerLink="/formulario" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Agregar</a>
+      <a routerLink="/formulario" class="text-stone-300 hover:text-orange-400 font-medium transition-colors">Agregar</a>
     </li>
   </ul>
 </nav>

@@ -1,19 +1,86 @@
-<div class="p-10">
-  <h1 class="text-2xl font-bold mb-5">Lista de Instrumentos</h1>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  
+  <!-- Encabezado de la Sección -->
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between border-b border-gray-200 pb-6 mb-8 gap-4">
+    <div>
+      <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Catálogo de Instrumentos</h1>
+      <p class="text-sm text-gray-500 mt-1">Explora los instrumentos disponibles en la tienda Inty.</p>
+    </div>
 
-  <div *ngIf="listaInstrumentos.length === 0">
-    No hay instrumentos para mostrar.
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-    <div *ngFor="let inst of listaInstrumentos" class="bg-white rounded-xl shadow-lg p-4 border">
-      <h2 class="text-xl font-bold">{{ inst.nombre }}</h2>
-      <p>Categoría: {{ inst.categoria }}</p>
-      <p>Precio: ${{ inst.precio }}</p>
-      
-      <button (click)="borrar(inst.id)" class="mt-4 bg-red-500 text-white px-4 py-2 rounded">
-        Eliminar
-      </button>
+    <!-- Filtro rápido por Categoría -->
+    <div class="flex items-center gap-2">
+      <label for="filtro" class="text-sm font-medium text-gray-700">Categoría:</label>
+      <select 
+        id="filtro" 
+        [(ngModel)]="filtroCategoria" 
+        class="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-800 transition"
+      >
+        <option value="">Todas las categorías</option>
+        <option value="Cuerdas">Cuerdas</option>
+        <option value="Viento">Viento</option>
+        <option value="Percusión">Percusión</option>
+        <option value="Teclados">Teclados</option>
+        <option value="Accesorios">Accesorios</option>
+      </select>
     </div>
   </div>
+
+  <!-- Indicador de Carga -->
+  <div *ngIf="cargando" class="flex justify-center items-center py-16 text-gray-500">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900 mr-3"></div>
+    <span>Cargando catálogo...</span>
+  </div>
+
+  <!-- Estado Vacío -->
+  <div *ngIf="!cargando && instrumentosFiltrados.length === 0" class="text-center py-16 bg-gray-50 rounded-2xl border border-dashed border-gray-300">
+    <svg class="mx-auto h-12 w-12 text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12 0c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+    </svg>
+    <h3 class="text-lg font-medium text-gray-900">No hay instrumentos para mostrar</h3>
+    <p class="text-sm text-gray-500 mt-1">Agrega nuevos ítems desde el formulario de registro o cambia el filtro seleccionado.</p>
+  </div>
+
+  <!-- Grilla de Instrumentos -->
+  <div *ngIf="!cargando && instrumentosFiltrados.length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div 
+      *ngFor="let inst of instrumentosFiltrados" 
+      class="bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden"
+    >
+      <div class="p-5">
+        <!-- Marca y Estado de Stock -->
+        <div class="flex justify-between items-start mb-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-600 bg-slate-100 px-2.5 py-1 rounded-md">
+            {{ inst.marca || 'Instrumento' }}
+          </span>
+          
+          <span 
+            class="text-xs px-2.5 py-1 rounded-full font-medium"
+            [ngClass]="inst.stock > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'"
+          >
+            {{ inst.stock > 0 ? inst.stock + ' en stock' : 'Agotado' }}
+          </span>
+        </div>
+
+        <!-- Nombre e Info -->
+        <h2 class="text-lg font-bold text-gray-900 line-clamp-1 mb-1">{{ inst.nombre }}</h2>
+        <p class="text-xs text-gray-500 mb-4">Categoría: {{ inst.categoria }}</p>
+
+        <!-- Precio -->
+        <div class="mt-2 flex items-baseline">
+          <span class="text-2xl font-extrabold text-gray-900">${{ inst.precio }}</span>
+        </div>
+      </div>
+
+      <!-- Acciones de la Tarjeta -->
+      <div class="px-5 py-3 bg-gray-50 border-t border-gray-100 flex justify-between items-center">
+        <button 
+          (click)="borrar(inst.id)" 
+          class="text-xs font-medium text-red-600 hover:text-red-800 hover:bg-red-50 px-2.5 py-1.5 rounded transition"
+        >
+          Eliminar instrumento
+        </button>
+      </div>
+    </div>
+  </div>
+
 </div>

@@ -15,14 +15,18 @@
       </div>
     </div>
 
-    <!-- Formulario para Registrar -->
+    <!-- Formulario para Registrar / Editar -->
     <div class="bg-white rounded-3xl shadow-2xl border border-stone-100 p-8 mb-10">
 
       <h2 class="text-2xl font-bold text-stone-700 mb-6 flex items-center gap-2">
-        <span>➕</span> Registrar Nuevo Instrumento
+        @if (idEditando()) {
+          <span>✏️</span> Editar Instrumento
+        } @else {
+          <span>➕</span> Registrar Nuevo Instrumento
+        }
       </h2>
 
-      <form (ngSubmit)="registrarInstrumento()" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <form (ngSubmit)="guardarInstrumento()" class="grid grid-cols-1 md:grid-cols-3 gap-6">
 
         <!-- Input Nombre -->
         <div class="flex flex-col gap-1.5">
@@ -83,7 +87,7 @@
 
         <!-- Input Stock -->
         <div class="flex flex-col gap-1.5">
-          <label class="text-sm font-semibold text-stone-600">Stock Inicial</label>
+          <label class="text-sm font-semibold text-stone-600">Stock</label>
           <input
             [(ngModel)]="nuevoInstrumento.stock"
             name="stock"
@@ -94,12 +98,20 @@
             class="w-full rounded-xl border border-stone-300 bg-stone-50 px-4 py-3 focus:outline-none focus:ring-4 focus:ring-amber-200 focus:border-amber-500 transition-all"/>
         </div>
 
-        <!-- Botón Registrar -->
-        <div class="md:col-span-3 flex justify-end mt-4">
+        <!-- Botones Guardar / Cancelar -->
+        <div class="md:col-span-3 flex justify-end gap-3 mt-4">
+          @if (idEditando()) {
+            <button
+              type="button"
+              (click)="limpiarFormulario()"
+              class="px-6 py-3.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold transition duration-300 cursor-pointer">
+              Cancelar
+            </button>
+          }
           <button
             type="submit"
             class="w-full md:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-bold shadow-lg hover:scale-[1.01] hover:shadow-amber-200 active:scale-95 transition duration-300 cursor-pointer">
-            Guardar en Inventario
+            {{ idEditando() ? 'Actualizar Instrumento' : 'Guardar en Inventario' }}
           </button>
         </div>
 
@@ -140,11 +152,16 @@
 
             <tr class="hover:bg-amber-50/35 transition duration-150">
 
-              <!-- Botón Eliminar -->
-              <td class="px-6 py-4">
+              <!-- Botones Editar / Eliminar -->
+              <td class="px-6 py-4 flex items-center gap-2">
+                <button 
+                  (click)="seleccionarParaEditar(inst)"
+                  class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg shadow-sm transition-all duration-200 cursor-pointer">
+                  Editar
+                </button>
                 <button 
                   (click)="inst.id && eliminarInstrumento(inst.id)"
-                  class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white text-xs font-bold rounded-lg shadow-sm transition-all duration-200 cursor-pointer">
+                  class="px-3 py-2 bg-red-500 hover:bg-red-600 text-white text-xs font-bold rounded-lg shadow-sm transition-all duration-200 cursor-pointer">
                   Eliminar
                 </button>
               </td>
@@ -196,4 +213,3 @@
   </div>
 
 </div>
-

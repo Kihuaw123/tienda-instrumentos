@@ -11,7 +11,6 @@ export class InstrumentoService {
 
   private http = inject(HttpClient);
 
- 
   private API_INSTRUMENTOS = 
     'https://tienda-instrumentos-7f0c9-default-rtdb.europe-west1.firebasedatabase.app/instrumentos.json';
 
@@ -20,7 +19,7 @@ export class InstrumentoService {
     return this.http.post<{ name: string }>(this.API_INSTRUMENTOS, instrumento);
   }
 
-  
+  // Obtener instrumentos (GET)
   getInstrumentos(): Observable<Instrumento[]> {
     return this.http.get<{ [key: string]: Instrumento }>(this.API_INSTRUMENTOS).pipe(
       map(datos => {
@@ -35,7 +34,15 @@ export class InstrumentoService {
     );
   }
 
-  
+  // Actualizar instrumento (PUT)
+  putInstrumento(id: string, instrumento: Instrumento): Observable<Instrumento> {
+    return this.http.put<Instrumento>(
+      `https://tienda-instrumentos-7f0c9-default-rtdb.europe-west1.firebasedatabase.app/instrumentos/${id}.json`,
+      instrumento
+    );
+  }
+
+  // Eliminar instrumento (DELETE)
   deleteInstrumento(id: string): Observable<void> {
     return this.http.delete<void>(
       `https://tienda-instrumentos-7f0c9-default-rtdb.europe-west1.firebasedatabase.app/instrumentos/${id}.json`
